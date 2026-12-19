@@ -1,0 +1,15 @@
+# 本机构建中间产物与开发工具缓存
+/build/
+/.cache/
+__pycache__/
+*.pyc
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+
+# 发布物：exe 是可重新构建的成品，不纳入源码历史；设置属于运行用户
+/dist/*
+*.user
+.vs/
