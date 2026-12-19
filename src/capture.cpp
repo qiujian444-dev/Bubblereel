@@ -269,6 +269,14 @@ bool WgcCapture::Acquire(std::vector<uint8_t>& bgra, std::wstring& err) {
         winrt::Windows::Graphics::Capture::Direct3D11CaptureFrame frame{ nullptr };
         try { frame = m_impl->pool.TryGetNextFrame(); } catch (...) { frame = nullptr; }
         if (!frame) return false;
+        // If several compositor frames queued up, always return the freshest one.
+        // Returning the oldest would replay stale motion after a brief scheduling delay.
+        for (int drain = 0; drain < 7; ++drain) {
+            winrt::Windows::Graphics::Capture::Direct3D11CaptureFrame newer{ nullptr };
+            try { newer = m_impl->pool.TryGetNextFrame(); } catch (...) { break; }
+            if (!newer) break;
+            frame = newer;
+        }
         struct FrameGuard { winrt::Windows::Graphics::Capture::Direct3D11CaptureFrame f; ~FrameGuard() { try { if (f) f.Close(); } catch (...) {} } } guard{ frame };
         auto access = frame.Surface().as<Windows::Graphics::DirectX::Direct3D11::IDirect3DDxgiInterfaceAccess>();
         ID3D11Texture2D* rawTex = nullptr;

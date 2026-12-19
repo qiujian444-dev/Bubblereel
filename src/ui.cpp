@@ -960,7 +960,7 @@ void UiApp::RenderSidebar(Graphics& g) {
     };
     drawKeyRow(cy + 40.f, cfg.toggleKey, L"开始 / 停止");
     drawKeyRow(cy + 74.f, cfg.pauseKey, L"暂停 / 继续");
-    DrawText(g, L"v1.0.0 · 绿色单文件版", FontOf(11.f), Col(0xAA9395), 31.f, kWinH - 46.f, 180.f, 18.f);
+    DrawText(g, L"v1.0.1 · 绿色单文件版", FontOf(11.f), Col(0xAA9395), 31.f, kWinH - 46.f, 180.f, 18.f);
 }
 
 void UiApp::RenderHeader(Graphics& g) {
@@ -2298,7 +2298,7 @@ void UiApp::RenderSettingsPage(Graphics& g) {
         SolidBrush eye(Col(0xFFFFFF)); g.FillEllipse(&eye, fx - 6.5f, fy - 3.5f, 5.f, 5.f);
         SolidBrush pupil(Col(0x5B2E2A)); g.FillEllipse(&pupil, fx - 5.f, fy - 2.f, 2.8f, 2.8f);
         DrawText(g, L"关于大肥鱼录屏", FontOf(16.f, true), Col(0x332833), px + 82.f, y + 19.f, 260.f, 24.f);
-        DrawText(g, L"版本 1.0.0  ·  FFmpeg 9.1-essentials 内核已内置", FontOf(12.2f), Col(0x927D83), px + 82.f, y + 46.f, pw - 200.f, 20.f);
+        DrawText(g, L"版本 1.0.1  ·  FFmpeg 9.1-essentials 内核已内置", FontOf(12.2f), Col(0x927D83), px + 82.f, y + 46.f, pw - 200.f, 20.f);
         FillRound(g, px + 24.f, y + 84.f, pw - 48.f, 66.f, 14.f, 0xFFFCFA);
         StrokeRound(g, px + 24.5f, y + 84.5f, pw - 49.f, 65.f, 14.f, 0xF2E4DB, 255, 1.1f);
         DrawCircle(g, px + 46.f, y + 117.f, 10.f, 0xE5B09F, 255, 1.7f);

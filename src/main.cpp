@@ -265,7 +265,7 @@ int RunCliMain(int argc, wchar_t** argv) {
     if (cmd == L"--cli") return CliRecord(argc, argv);
     if (cmd == L"--cli-compress") return CliCompress(argc, argv);
     if (cmd == L"--cli-list-windows") return CliListWindows();
-    if (cmd == L"--cli-version") { Out(L"大肥鱼录屏 1.0.0 · FFmpeg " + EmbeddedFFmpegVersion()); return 0; }
+    if (cmd == L"--cli-version") { Out(L"大肥鱼录屏 1.0.1 · FFmpeg " + EmbeddedFFmpegVersion()); return 0; }
     if (cmd == L"--help" || cmd == L"-h" || cmd == L"/?") { PrintUsage(); return 0; }
     Out(L"未知命令: " + cmd); PrintUsage(); return 2;
 }
