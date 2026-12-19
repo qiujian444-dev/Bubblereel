@@ -127,6 +127,8 @@ WGC 用 `Direct3D11CaptureFramePool::CreateFreeThreaded`（3 帧、BGRA8），D3
 
 `--cli` 和 `--cli-compress` 不创建窗口，直接复用 `Recorder` / `Compressor` 并周期性打印状态到标准输出，供 CI 或脚本调用。`--cli-list-windows` 输出枚举窗口，`--cli-version` 输出内嵌 FFmpeg 版本；v1.0.1 返回 `大肥鱼录屏 1.0.1 · FFmpeg 9.1-essentials`。
 
-`build.ps1` 直接定位 Build Tools 下最新 MSVC x64 与 Windows SDK，显式设置 PATH/INCLUDE/LIB，不依赖 vcvars。Release 参数含 `/O2 /GL /Gy /Gw /MT /std:c++17 /utf-8 /W3`，链接用 `/LTCG /OPT:REF /OPT:ICF /SUBSYSTEM:WINDOWS`，最后用 PowerShell 打印大小。产物在 `dist/`；本机测试用的 `build/`、缓存和源 FFmpeg 不入库。
+`build.ps1` 直接定位 Build Tools 下最新 MSVC x64 与 Windows SDK，显式设置 PATH/INCLUDE/LIB，不依赖 vcvars。Release 参数含 `/O2 /GL /Gy /Gw /MT /std:c++17 /utf-8 /W3`，链接用 `/LTCG /OPT:REF /OPT:ICF /SUBSYSTEM:WINDOWS`，最后用 PowerShell 打印大小。普通构建的产物在 `dist/`，与测试用的 `build/`、缓存和源 FFmpeg 一样不入库。
 
-当前发布 exe：v1.0.1，29,967,872 字节（28.58 MiB），SHA-256 `C3FDED2E64DF65721B12322FA3DC52087DF7491479FC559C6F5FCE90F951D7A9`，未商业签名。
+`build.ps1 -Release` 链接成功后调用 `tools/publish_release.ps1`：从 `src/app.manifest` 读取 `x.y.z`，将**刚链接完成的成品**复制为 `release/Bubblereel-v<版本>-windows-x64.exe`，核对复制与发布文件 SHA-256 和源 exe 一致，并以 `SHA256SUMS.txt` 的 GNU `sha256sum` 兼容格式（`<摘要> *<文件名>`）列出 `release/` 中所有 `Bubblereel-*.exe`。发布脚本不重新编译，构建中间目录仍不入库；只有 `release/` 的版本化成品与发布文档、校验文件进入版本库，供直接下载运行。若 `dist/` 与 `release/` 同版本号文件的哈希不同，不得用旧验收结果冒充新成品。
+
+当前发布 exe：[release/Bubblereel-v1.0.1-windows-x64.exe](../release/Bubblereel-v1.0.1-windows-x64.exe)，v1.0.1，29,967,872 字节（28.58 MiB），SHA-256 `C3FDED2E64DF65721B12322FA3DC52087DF7491479FC559C6F5FCE90F951D7A9`，未商业签名。它是 `dist/大肥鱼录屏.exe` 已验收成品的逐字节副本，只使用英文下载名；内部产品名、清单版本与 CLI 版本文案未改。随附说明与校验值见 `release/README.md`、`release/SHA256SUMS.txt`。

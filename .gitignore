@@ -9,7 +9,10 @@ __pycache__/
 *.lib
 *.obj
 
-# 发布物：exe 是可重新构建的成品，不纳入源码历史；设置属于运行用户
+# dist 是本机构建缓存，不入库；正式成品用 build.ps1 -Release 发布到 release/
 /dist/*
+# exe 同目录的便携设置属于运行用户；发布复制中断时的临时文件不入库
+大肥鱼录屏.ini
+release/*.tmp
 *.user
 .vs/

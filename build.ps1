@@ -1,5 +1,5 @@
 ﻿# 大肥鱼录屏 — 一键构建脚本（无需安装 Visual Studio IDE，只需 Build Tools 2022）
-param([switch]$DebugInfo, [switch]$NoEngine)
+param([switch]$DebugInfo, [switch]$NoEngine, [switch]$Release)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
@@ -78,3 +78,8 @@ if ($LASTEXITCODE -ne 0) { $out | ForEach-Object { Write-Host $_ }; throw '链�
 if ($out) { $out | Where-Object { $_ -match 'warning|error' } | ForEach-Object { Write-Host "    $_" -ForegroundColor Yellow } }
 $fi = Get-Item $outExe
 Write-Host ("构建成功: {0}  ({1:N2} MB)" -f $fi.FullName, ($fi.Length / 1MB)) -ForegroundColor Green
+
+# Optional: publish the just-linked exe to release/ under its download name.
+if ($Release) {
+    & (Join-Path $root 'tools\publish_release.ps1') -Exe $outExe
+}

@@ -1,6 +1,6 @@
-# 大肥鱼录屏
+# Bubblereel（大肥鱼录屏）
 
-一条圆滚滚的大肥鱼，帮你把屏幕上的画面稳稳录下来，再把大块头视频压小一点。
+**Bubblereel**（Bubble + Reel，中文名「大肥鱼录屏」）：一条圆滚滚的大肥鱼，帮你把屏幕上的画面稳稳录下来，再把大块头视频压小一点。
 
 面向 Windows 10/11 x64 的**本地屏幕录制 + 视频压缩**桌面工具。界面自绘、原生 C++、单文件绿色 exe：不需要安装 .NET / Python / 运行库，也不需要联网下载 FFmpeg。录制、暂停、定时停止、五种格式、声音、后台窗口捕获、压缩和进度展示都集成在同一个程序里。
 
@@ -8,11 +8,20 @@
 
 > 上图来自内置自动化自检：在隐藏窗口中驱动真实界面控件，输出路径是测试用临时目录。你正常使用时看到的是自己的保存路径。
 
-## 直接使用
+## 直接下载运行
 
-1. 运行 [大肥鱼录屏.exe](dist/大肥鱼录屏.exe)（28.58 MiB / 29,967,872 字节，v1.0.1，Windows 10/11 x64）。
-2. 在「录制屏幕」页选好录制来源、格式、画质、声音和时长，点「开始录制」。
-3. 录完点「停止并保存」，在结果卡里可以直接打开视频或所在文件夹。需要缩小视频时切到「压缩视频」。
+**[下载 Bubblereel v1.0.1 — Windows x64 单文件版](https://github.com/qiujian444-dev/Bubblereel/raw/refs/heads/main/release/Bubblereel-v1.0.1-windows-x64.exe)**，下载后直接双击运行，无需解压或安装。
+
+成品保存在仓库的 [release 目录](release/)，版本、大小、校验值、运行要求与修复边界见 [发布说明](release/README.md)。当前文件 **28.58 MiB / 29,967,872 字节**，SHA-256 为 `C3FDED2E64DF65721B12322FA3DC52087DF7491479FC559C6F5FCE90F951D7A9`。发布文件使用英文品牌名 `Bubblereel`，程序界面和默认保存目录仍显示「大肥鱼录屏」，二进制与测试报告中的最终成品逐字节相同。
+
+下载后可在 PowerShell 核对文件：
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Bubblereel-v1.0.1-windows-x64.exe'
+# 输出 Hash 应等于上面的 SHA-256；仓库内格式见 release\SHA256SUMS.txt
+```
+
+下载完成后，在「录制屏幕」页选好录制来源、格式、画质、声音和时长，点「开始录制」；录完点「停止并保存」，在结果卡里可以直接打开视频或所在文件夹。需要缩小视频时切到「压缩视频」。
 
 首次开始录制 / 压缩时，程序会把内置的 FFmpeg 引擎解压到本地缓存，通常只需等一小会儿；之后自动复用。无需管理员权限，没有安装步骤，也没有上传或遥测逻辑。
 
@@ -147,26 +156,28 @@ Pause=F10
 
 ## 命令行 / 自动化
 
-同一个 exe 带 `--cli*` 参数时不显示窗口，进度和结果按行输出到标准输出，适合脚本或流水线。运行 `大肥鱼录屏.exe --help` 可查看速查。
+同一个 exe 带 `--cli*` 参数时不显示窗口，进度和结果按行输出到标准输出，适合脚本或流水线。下面的命令在仓库根目录运行，使用的是可直接下载的发布文件；若已下载到别处，请把 `$app` 改成实际路径。运行 `& $app --help` 可查看速查。
 
 ```powershell
+$app = '.\release\Bubblereel-v1.0.1-windows-x64.exe'
+
 # 查看版本与当前可捕获窗口
-.\dist\大肥鱼录屏.exe --cli-version
-.\dist\大肥鱼录屏.exe --cli-list-windows
+& $app --cli-version
+& $app --cli-list-windows
 
 # 按标题关键字录指定窗口 5 秒，H.264 高清 + 真实系统声，无麦克风
-.\dist\大肥鱼录屏.exe --cli --mode window --title "记事本" --duration 5 --fps 30 `
+& $app --cli --mode window --title "记事本" --duration 5 --fps 30 `
   --format mp4 --quality 1 --sysaudio 1 --mic 0 --out .\demo.mp4
 
 # 区域 x,y,w,h 为物理像素；录 3 秒 60 FPS WebM，无声音
-.\dist\大肥鱼录屏.exe --cli --mode region --region 100,100,1280,720 --duration 3 `
+& $app --cli --mode region --region 100,100,1280,720 --duration 3 `
   --fps 60 --quality 1 --format webm --sysaudio 0 --mic 0 --out .\region.webm
 
 # 全屏录 10 秒 MKV（无音频），输出完整封装后退出 0
-.\dist\大肥鱼录屏.exe --cli --mode fullscreen --duration 10 --fps 30 --quality 1 --sysaudio 0 --format mkv --out .\full.mkv
+& $app --cli --mode fullscreen --duration 10 --fps 30 --quality 1 --sysaudio 0 --format mkv --out .\full.mkv
 
 # 压缩：0 轻度 / 1 均衡 / 2 强力，也可写 light / balanced / strong
-.\dist\大肥鱼录屏.exe --cli-compress .\demo.mp4 .\demo_压缩.mp4 --preset 1
+& $app --cli-compress .\demo.mp4 .\demo_压缩.mp4 --preset 1
 ```
 
 录制参数：
@@ -193,13 +204,17 @@ Pause=F10
 
 ```powershell
 # 在仓库根目录。build.ps1 为 UTF-8 带 BOM 的 PowerShell 脚本
+# 只构建到本机构建目录：dist\大肥鱼录屏.exe
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-# 输出：dist\大肥鱼录屏.exe
+# 完整构建后发布：复制到 release\Bubblereel-v1.0.1-windows-x64.exe 并刷新校验文件
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Release
 ```
 
-构建脚本分四步：压缩内置引擎载荷 → 配置 MSVC x64 环境 → 编译资源与全部 C++ 源文件 → 链接为单个 GUI exe。最终产物在 `dist\大肥鱼录屏.exe`；`-NoEngine` 可在已有 `build\ffmpeg_payload.lzma` 时跳过载荷生成，`-DebugInfo` 会打印编译文件。
+构建脚本分四步：压缩内置引擎载荷 → 配置 MSVC x64 环境 → 编译资源与全部 C++ 源文件 → 链接为单个 GUI exe，构建中转产物在 `dist\大肥鱼录屏.exe`。`-NoEngine` 可在已有 `build\ffmpeg_payload.lzma` 时跳过载荷生成，`-DebugInfo` 会打印编译文件。
 
-如果要重新生成内嵌引擎载荷，需要自备合法取得的 FFmpeg 原始程序放到 `.cache\ffmpeg\ffmpeg.exe`（或用 `python tools\embed_ffmpeg.py --ffmpeg <路径>`）；脚本写入 `build\ffmpeg_payload.lzma` 和 `src\payload_info.h`。`.cache/`、`build/` 和测试产物已由 `.gitignore` 排除，不会把本机录屏或私有日志带进版本库。
+带 `-Release` 时，构建成功后调用 [tools/publish_release.ps1](tools/publish_release.ps1)，从 [src/app.manifest](src/app.manifest) 读取版本，把**本次刚链接完成的 exe**复制为 `release/Bubblereel-v<主.次.修订>-windows-x64.exe`，核对复制前后 SHA-256 一致并刷新 `release/SHA256SUMS.txt`。发布目录随仓库版本化，里面保存可直接下载运行的正式成品；`dist/`、`build/` 和缓存仍不入库。本次收录的 v1.0.1 发布文件就是从已验收的本机成品直接复制的，没有改代码后重新编译。
+
+如果要重新生成内嵌引擎载荷，需要自备合法取得的 FFmpeg 原始程序放到 `.cache\ffmpeg\ffmpeg.exe`（或用 `python tools\embed_ffmpeg.py --ffmpeg <路径>`）；脚本写入 `build\ffmpeg_payload.lzma` 和 `src\payload_info.h`。`.cache/`、`build/`、`dist/` 下的构建产物、运行配置和测试产物已由 `.gitignore` 排除，不会把本机录屏或私有日志带进版本库；只有明确放入 `release/` 的正式成品及其说明、校验值会随版本发布。
 
 图标由 `tools/make_icon.py` 生成，预览见 [docs/icon-preview.png](docs/icon-preview.png)。
 
@@ -211,6 +226,6 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 ## 第三方与许可
 
-- **FFmpeg 9.1-essentials**：内嵌引擎包含 libx264、libvpx、libopus、libmp3lame 等组件，随附许可为 GNU GPL v3；许可全文保存在 [docs/licenses/FFmpeg-GPLv3.txt](docs/licenses/FFmpeg-GPLv3.txt)。若把本 exe 对外分发，请自行确保遵守 FFmpeg / 各编解码器的 GPL 及相关许可义务。
+- **FFmpeg 9.1-essentials**：内嵌引擎包含 libx264、libvpx、libopus、libmp3lame 等组件，随附许可为 GNU GPL v3；许可全文保存在 [docs/licenses/FFmpeg-GPLv3.txt](docs/licenses/FFmpeg-GPLv3.txt)。[release/](release/) 中的预编译 exe 已内嵌该引擎。本仓库公开应用源码、构建脚本与许可文本；再次分发该二进制或用于商业发布时，请自行确认并履行 FFmpeg / 各编解码器 GPL 等许可对目标代码及对应源代码的要求。
 - **LZMA SDK**（Igor Pavlov）：仅编译使用公有领域（Public Domain）的 LZMA 解码核心，源码头保留在 `src/third_party/lzma/`。
 - 界面、捕获、混音、任务调度与压缩封装均为本项目原生实现。图标、界面及文档未使用未授权第三方素材。
